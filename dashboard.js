@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.getElementById("resetData").addEventListener("click", function () {
+    if (window.Auth && !Auth.require(function () { document.getElementById("resetData").click(); })) return;
     UI.confirmAction({
       title: "Restore original data?",
       message: "All edits, added items and deletions saved in this browser will be discarded. The original data.js inventory is restored.",

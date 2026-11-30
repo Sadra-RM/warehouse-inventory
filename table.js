@@ -399,6 +399,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var editingId = null;
 
   function openForm(id) {
+    if (window.Auth && !Auth.require(function () { openForm(id); })) return;
     var item = id ? Inventory.find(id) : null;
     editingId = item ? item.item_id : null;
     refreshFilterOptions();
@@ -495,6 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- Delete ----------
   function deleteItem(id) {
+    if (window.Auth && !Auth.require(function () { deleteItem(id); })) return;
     var item = Inventory.find(id);
     if (!item) return;
     var name = Inventory.displayName(item);
