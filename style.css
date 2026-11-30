@@ -2966,3 +2966,19 @@ th.sorted .sort-icon {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ---------- Admin login ---------- */
+html:not([data-admin="true"]) [data-add-item],
+html:not([data-admin="true"]) [data-export-all],
+html:not([data-admin="true"]) [data-export-filtered] { display: none !important; }
+
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { width: 100%; padding-right: 44px; }
+.pw-toggle {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.pw-toggle:hover { color: var(--text); background: var(--surface-2); }
+.pw-toggle svg[hidden] { display: none; }

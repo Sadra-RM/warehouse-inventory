@@ -80,6 +80,8 @@
     var loginItem = document.getElementById("adminLoginBtn");
     var logoutItem = document.getElementById("adminLogoutBtn");
     var label = document.getElementById("adminRoleLabel");
+    var top = document.getElementById("topSignBtn");
+    if (top) top.textContent = admin ? "Sign out" : "Sign in";
     if (loginItem) loginItem.hidden = admin;
     if (logoutItem) logoutItem.hidden = !admin;
     if (label) label.textContent = admin ? "Administrator" : "Viewer (read only)";
@@ -164,17 +166,38 @@
     errorBox = document.getElementById("loginError");
     form.addEventListener("submit", onSubmit);
     dialog.addEventListener("close", function () { pending = null; });
-    document.addEventListener("click", function (event) {
-      if (event.target.closest("#adminLoginBtn")) {
-        var panel = document.getElementById("profilePanel");
-        if (panel) panel.hidden = true;
-        openLogin(null);
-      }
-      if (event.target.closest("#adminLogoutBtn")) {
-        var p = document.getElementById("profilePanel");
-        if (p) p.hidden = true;
-        logout();
-      }
+    function closeProfile() {
+      var panel = document.getElementById("profilePanel");
+      if (panel) panel.hidden = true;
+    }
+    // Bound directly: the profile popover stops clicks from bubbling to document.
+    function bind(id, handler) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", handler);
+    }
+    bind("adminLoginBtn", function () { closeProfile(); openLogin(null); });
+    bind("adminLogoutBtn", function () { closeProfile(); logout(); });
+    bind("topSignBtn", function () {
+      if (isAdmin()) logout(); else openLogin(null);
+    });
+
+    var pw = document.getElementById("loginPassword");
+    var toggle = document.getElementById("pwToggle");
+    toggle.addEventListener("click", function () {
+      var show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      toggle.setAttribute("aria-pressed", show ? "true" : "false");
+      toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      toggle.title = show ? "Hide password" : "Show password";
+      toggle.querySelector(".pw-eye").hidden = show;
+      toggle.querySelector(".pw-eye-off").hidden = !show;
+      pw.focus();
+    });
+    dialog.addEventListener("close", function () {
+      pw.type = "password";
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.querySelector(".pw-eye").hidden = false;
+      toggle.querySelector(".pw-eye-off").hidden = true;
     });
     updateUi();
   });
