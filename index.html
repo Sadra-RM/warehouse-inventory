@@ -106,9 +106,11 @@
             <div class="popover profile-panel" id="profilePanel" hidden>
               <div class="popover-head">
                 <strong>Warehouse Manager</strong>
-                <span class="muted">Operations team</span>
+                <span class="muted" id="adminRoleLabel">Viewer (read only)</span>
               </div>
               <a href="#settings" class="menu-item" data-goto="settings"><i data-lucide="settings" class="icon" aria-hidden="true"></i>Settings</a>
+              <button type="button" class="menu-item" id="adminLoginBtn"><i data-lucide="log-in" class="icon" aria-hidden="true"></i>Admin login</button>
+              <button type="button" class="menu-item" id="adminLogoutBtn" hidden><i data-lucide="log-out" class="icon" aria-hidden="true"></i>Sign out</button>
               <a href="#reports" class="menu-item" data-goto="reports"><i data-lucide="file-chart-column" class="icon" aria-hidden="true"></i>Reports</a>
             </div>
           </div>
@@ -451,6 +453,26 @@
     </form>
   </dialog>
 
+  <!-- Administrator login -->
+  <dialog class="dialog dialog-sm" id="loginDialog" aria-labelledby="loginTitle">
+    <form id="loginForm" novalidate autocomplete="on">
+      <div class="dialog-head">
+        <h2 id="loginTitle">Administrator login</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close"><i data-lucide="x" class="icon" aria-hidden="true"></i></button>
+      </div>
+      <div class="dialog-body form-grid" style="grid-template-columns:1fr">
+        <p class="muted" style="margin:0">Sign in to add, edit or delete inventory items.</p>
+        <label class="field"><span>Username</span><input name="username" required autocomplete="username" autocapitalize="off" spellcheck="false" /></label>
+        <label class="field"><span>Password</span><input name="password" type="password" required autocomplete="current-password" /></label>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Confirmation dialog for destructive actions -->
   <dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
     <div class="dialog-body confirm-body">
@@ -474,6 +496,7 @@
   <script src="data.js"></script>
   <script src="store.js"></script>
   <script src="ui.js"></script>
+  <script src="auth.js"></script>
   <script src="table.js"></script>
   <script src="charts.js"></script>
   <script src="analytics.js"></script>
