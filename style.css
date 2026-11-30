@@ -2982,3 +2982,13 @@ html:not([data-admin="true"]) [data-export-filtered] { display: none !important;
 }
 .pw-toggle:hover { color: var(--text); background: var(--surface-2); }
 .pw-toggle svg[hidden] { display: none; }
+
+/* ---------- Footer signature ---------- */
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px;
+  margin-top: 32px; padding: 18px 0 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12.5px; text-align: center;
+}
+.site-footer strong { color: var(--text); font-weight: 600; }
+@media (max-width: 719px) { .site-footer-sep { display: none; } }

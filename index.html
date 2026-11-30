@@ -395,6 +395,12 @@
             </div>
           </section>
         </section>
+
+        <footer class="site-footer">
+          <span>Designed &amp; developed by <strong>Sadra RM</strong></span>
+          <span class="site-footer-sep" aria-hidden="true">·</span>
+          <span>&copy; <span id="footerYear">2026</span> Warehouse Inventory System</span>
+        </footer>
       </main>
     </div>
 
@@ -504,6 +510,7 @@
   <script src="store.js"></script>
   <script src="ui.js"></script>
   <script src="auth.js"></script>
+  <script>document.getElementById("footerYear").textContent = new Date().getFullYear();</script>
   <script src="table.js"></script>
   <script src="charts.js"></script>
   <script src="analytics.js"></script>
