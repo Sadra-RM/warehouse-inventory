@@ -239,7 +239,7 @@
 
 | عضو گروه              | مسئولیت ها                                                                                   |
 | --------------------- | -------------------------------------------------------------------------------------------- |
-| Sadra Rahimi Moghadam | `Table.js` و `Data.js` و `Ui.js `و `analytics.js` و `dashboard.js` و `theme.js `و `store.js` |
+| Sadra Rahimi Moghadam | `Table.js` و `Data.js` و `Ui.js `و `analytics.js` و `dashboard.js` و `theme.js `و `store.js` و `Index.html` و `Style.css` و `Charts.js`|
 | Ali Fallah            | `README.md`                                                                                  |
 | Mehdi Aghanabiei      | `Charts.js`                                                                                  |
 | Arsham Tizhoushan     | `Style.css` و `Index.html`                                                                   |
