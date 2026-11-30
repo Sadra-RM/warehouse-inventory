@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function dateLabel(day) {
     var date = new Date();
     date.setDate(date.getDate() + day);
-    return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return date.toLocaleDateString(window.I18n ? I18n.locale() : undefined, { month: "short", day: "numeric" });
   }
 
   function renderLine() {

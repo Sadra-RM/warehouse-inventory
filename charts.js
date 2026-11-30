@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const ctx = canvas.getContext("2d");
   canvas.style.display = "block";
 
-  const FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const T = window.I18n ? window.I18n.t : function (s) { return s; };
+  const FONT = (window.I18n && window.I18n.isFa ? 'Vazirmatn, Tahoma, ' : '') + 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
   // Group items by a field and either count them or add up a number field.
   //   groupField: which field to group by (category, zone, storage_location_id)
@@ -191,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ctx.fillStyle = colors.muted;
       ctx.font = "14px " + FONT;
       ctx.textAlign = "center";
-      ctx.fillText("No data to chart.", width / 2, height / 2);
+      ctx.fillText(T("No data to chart."), width / 2, height / 2);
       state.layout = null;
       return;
     }
@@ -229,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ctx.lineTo(left + plotWidth, Math.round(y) + 0.5);
       ctx.stroke();
       ctx.fillStyle = colors.muted;
-      ctx.fillText(v.toLocaleString(), left - 8, y);
+      ctx.fillText(T(v.toLocaleString()), left - 8, y);
     }
 
     // Bars, value labels above the bars, and category names under them
@@ -251,7 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ctx.font = "11px " + FONT;
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(values[i].toLocaleString(), centerX, barY - 5);
+        ctx.fillText(T(values[i].toLocaleString()), centerX, barY - 5);
       }
 
       // Name under the bar
@@ -263,12 +264,12 @@ document.addEventListener("DOMContentLoaded", function () {
         ctx.rotate(-Math.PI / 2);
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, 0, 0);
+        ctx.fillText(T(label), 0, 0);
         ctx.restore();
       } else {
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(label, centerX, top + plotHeight + 18);
+        ctx.fillText(T(label), centerX, top + plotHeight + 18);
       }
     });
 
@@ -281,24 +282,24 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.font = "bold 12px " + FONT;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(option.xLabel, titleCenter, height - 8);
+    ctx.fillText(T(option.xLabel), titleCenter, height - 8);
     ctx.save();
     ctx.translate(narrow ? 12 : 14, top + plotHeight / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textBaseline = "middle";
-    ctx.fillText(option.yLabel, 0, 0);
+    ctx.fillText(T(option.yLabel), 0, 0);
     ctx.restore();
 
     // Legend (colored square + name) at the top, centered over the plot
     ctx.font = "12px " + FONT;
-    const legendTextWidth = ctx.measureText(option.datasetLabel).width;
+    const legendTextWidth = ctx.measureText(T(option.datasetLabel)).width;
     const legendStart = titleCenter - (legendTextWidth + 22) / 2;
     ctx.fillStyle = barColor;
     ctx.fillRect(legendStart, 11, 14, 10);
     ctx.fillStyle = colors.text;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(option.datasetLabel, legendStart + 22, 16);
+    ctx.fillText(T(option.datasetLabel), legendStart + 22, 16);
 
     // Remember where things are so hovering can find the bar under the mouse
     state.layout = { left: left, top: top, slot: slot, plotWidth: plotWidth, plotHeight: plotHeight, bars: bars };
@@ -357,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tooltip.style.display = "none";
     } else {
       const bar = state.layout.bars[index];
-      tooltip.textContent = state.labels[index] + ": " + state.values[index].toLocaleString();
+      tooltip.textContent = T(state.labels[index]) + ": " + T(state.values[index].toLocaleString());
       tooltip.style.left = bar.centerX + "px";
       tooltip.style.top = Math.max(bar.y - 8, 24) + "px";
       tooltip.style.display = "block";

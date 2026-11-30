@@ -46,7 +46,7 @@
     if (hours < 24) return hours + " h ago";
     var days = Math.round(hours / 24);
     if (days < 7) return days + " d ago";
-    return new Date(time).toLocaleDateString();
+    return new Date(time).toLocaleDateString(window.I18n ? I18n.locale() : undefined);
   }
 
   function categoryColor(category) {
@@ -257,7 +257,7 @@
 
     var dateLabel = document.getElementById("todayDate");
     if (dateLabel) {
-      dateLabel.textContent = new Date().toLocaleDateString(undefined, {
+      dateLabel.textContent = new Date().toLocaleDateString(window.I18n ? I18n.locale() : undefined, {
         weekday: "long", year: "numeric", month: "long", day: "numeric"
       });
     }
